@@ -1,0 +1,1 @@
+# smart-disaster-alert-and-rescue-management-system
