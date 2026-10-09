@@ -1,73 +1,95 @@
-import { Link } from "react-router-dom";
-import {
-  FaHome,
-  FaExclamationTriangle,
-  FaFirstAid,
-  FaMapMarkedAlt,
-  FaHistory,
-  FaUsers,
-} from "react-icons/fa";
+import { NavLink } from "react-router-dom";
 
 function Sidebar() {
+  const menuItems = [
+    {
+      label: "Dashboard",
+      path: "/dashboard",
+      icon: "📊",
+    },
+    {
+      label: "Alerts",
+      path: "/alerts",
+      icon: "🚨",
+    },
+    {
+      label: "Rescue",
+      path: "/rescue",
+      icon: "🚑",
+    },
+    {
+      label: "Monitoring",
+      path: "/monitoring",
+      icon: "📡",
+    },
+    {
+      label: "Emergency Map",
+      path: "/map",
+      icon: "🗺️",
+    },
+    {
+      label: "Notifications",
+      path: "/notifications",
+      icon: "🔔",
+    },
+    {
+      label: "Profile",
+      path: "/profile",
+      icon: "👤",
+    },
+  ];
+
   return (
-    <aside className="fixed left-0 top-0 h-screen w-64 bg-slate-900 p-5 text-white">
+    <aside className="sidebar">
+      <div className="sidebar-brand">
+        <div className="sidebar-logo">🚨</div>
 
-      <h1 className="mb-8 text-xl font-bold">
-        🚨 Disaster Alert
-      </h1>
+        <div>
+          <h2>SmartRescue</h2>
+          <span>Emergency Management</span>
+        </div>
+      </div>
 
-      <nav className="space-y-2">
+      <div className="sidebar-section">
+        <p className="sidebar-section-title">MAIN MENU</p>
 
-        <Link
-          to="/"
-          className="flex items-center gap-3 rounded-lg p-3 hover:bg-slate-700"
-        >
-          <FaHome />
-          Dashboard
-        </Link>
+        <nav className="sidebar-nav">
+          {menuItems.map((item) => (
+            <NavLink
+              key={item.path}
+              to={item.path}
+              className={({ isActive }) =>
+                `sidebar-link ${isActive ? "active" : ""}`
+              }
+            >
+              <span className="sidebar-link-icon">
+                {item.icon}
+              </span>
 
-        <Link
-          to="/alerts"
-          className="flex items-center gap-3 rounded-lg p-3 hover:bg-slate-700"
-        >
-          <FaExclamationTriangle />
-          Alerts
-        </Link>
+              <span>{item.label}</span>
+            </NavLink>
+          ))}
+        </nav>
+      </div>
 
-        <Link
-          to="/sos"
-          className="flex items-center gap-3 rounded-lg p-3 hover:bg-slate-700"
-        >
-          <FaFirstAid />
-          SOS & Rescue
-        </Link>
+      <div className="sidebar-bottom">
+        <NavLink to="/help" className="sidebar-help">
+          <span>❓</span>
+          <div>
+            <strong>Need Help?</strong>
+            <small>Emergency assistance</small>
+          </div>
+        </NavLink>
 
-        <Link
-          to="/map"
-          className="flex items-center gap-3 rounded-lg p-3 hover:bg-slate-700"
-        >
-          <FaMapMarkedAlt />
-          Disaster Map
-        </Link>
+        <div className="sidebar-status">
+          <span className="sidebar-status-dot"></span>
 
-        <Link
-          to="/history"
-          className="flex items-center gap-3 rounded-lg p-3 hover:bg-slate-700"
-        >
-          <FaHistory />
-          History
-        </Link>
-
-        <Link
-          to="/rescue-team"
-          className="flex items-center gap-3 rounded-lg p-3 hover:bg-slate-700"
-        >
-          <FaUsers />
-          Rescue Team
-        </Link>
-
-      </nav>
-
+          <div>
+            <strong>System Online</strong>
+            <small>All services operational</small>
+          </div>
+        </div>
+      </div>
     </aside>
   );
 }

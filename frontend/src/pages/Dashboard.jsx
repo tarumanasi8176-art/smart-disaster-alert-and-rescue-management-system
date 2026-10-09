@@ -1,200 +1,227 @@
-import { useEffect, useState } from "react";
-import API from "../api";
+import { Link } from "react-router-dom";
 
 function Dashboard() {
-  const [sensor, setSensor] = useState(null);
-  const [alerts, setAlerts] = useState([]);
-  const [disasters, setDisasters] = useState([]);
-
-  const loadDashboard = async () => {
-    try {
-      const sensorResponse = await API.get("/api/sensors/latest");
-      const alertResponse = await API.get("/api/alerts/active");
-      const disasterResponse = await API.get("/api/disasters/active");
-
-      setSensor(sensorResponse.data);
-      setAlerts(alertResponse.data);
-      setDisasters(disasterResponse.data);
-    } catch (error) {
-      console.error("Dashboard error:", error);
-    }
-  };
-
-  useEffect(() => {
-    loadDashboard();
-  }, []);
+  const recentAlerts = [
+    {
+      type: "Flood",
+      location: "Zone A",
+      severity: "Critical",
+      time: "10 minutes ago",
+      icon: "🌊",
+    },
+    {
+      type: "Fire",
+      location: "Zone B",
+      severity: "High",
+      time: "25 minutes ago",
+      icon: "🔥",
+    },
+    {
+      type: "Earthquake",
+      location: "Zone C",
+      severity: "Medium",
+      time: "1 hour ago",
+      icon: "🌍",
+    },
+  ];
 
   return (
-    <div className="min-h-screen bg-gray-100 p-6">
+    <div className="dashboard-page">
 
-      <h1 className="mb-2 text-3xl font-bold text-gray-800">
-        Smart Disaster Alert Dashboard
-      </h1>
+      {/* Dashboard Header */}
+      <section className="dashboard-header">
+        <div>
+          <p className="page-label">SMARTRESCUE DASHBOARD</p>
 
-      <p className="mb-6 text-gray-600">
-        Real-time disaster monitoring and rescue management
-      </p>
+          <h1>Emergency Dashboard</h1>
 
-      {/* Sensor Status */}
-      <div className="mb-6 rounded-xl bg-white p-5 shadow">
-        <h2 className="mb-4 text-xl font-bold">
-          Latest Sensor Data
-        </h2>
+          <p>
+            Monitor disaster alerts, request rescue assistance,
+            and stay informed about emergency situations.
+          </p>
+        </div>
 
-        {sensor ? (
-          <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
+        <div className="dashboard-status">
+          <span className="status-dot"></span>
+          System Operational
+        </div>
+      </section>
 
-            <div className="rounded-lg bg-blue-50 p-4">
-              <p className="text-gray-500">Water Level</p>
-              <p className="text-2xl font-bold">
-                {sensor.water_level}
-              </p>
-            </div>
+      {/* Statistics */}
+      <section className="dashboard-stats">
 
-            <div className="rounded-lg bg-orange-50 p-4">
-              <p className="text-gray-500">Temperature</p>
-              <p className="text-2xl font-bold">
-                {sensor.temperature}°C
-              </p>
-            </div>
+        <div className="dashboard-stat-card">
+          <div className="dashboard-stat-icon">🚨</div>
 
-            <div className="rounded-lg bg-red-50 p-4">
-              <p className="text-gray-500">Gas Level</p>
-              <p className="text-2xl font-bold">
-                {sensor.gas_level}
-              </p>
-            </div>
-
-            <div className="rounded-lg bg-purple-50 p-4">
-              <p className="text-gray-500">Vibration</p>
-              <p className="text-2xl font-bold">
-                {sensor.vibration}
-              </p>
-            </div>
-
-          </div>
-        ) : (
-          <p>No sensor data available.</p>
-        )}
-      </div>
-
-      {/* Risk Status */}
-      {sensor && (
-        <div className="mb-6 rounded-xl bg-white p-5 shadow">
-
-          <h2 className="mb-4 text-xl font-bold">
-            Current Risk Status
-          </h2>
-
-          <div className="flex flex-wrap gap-6">
-
-            <div>
-              <p className="text-gray-500">Risk Score</p>
-              <p className="text-3xl font-bold">
-                {sensor.risk_score}
-              </p>
-            </div>
-
-            <div>
-              <p className="text-gray-500">Risk Level</p>
-              <p className="text-3xl font-bold">
-                {sensor.risk_level}
-              </p>
-            </div>
-
-            <div>
-              <p className="text-gray-500">Disaster Type</p>
-              <p className="text-3xl font-bold">
-                {sensor.disaster_type}
-              </p>
-            </div>
-
+          <div>
+            <span>Active Alerts</span>
+            <h2>4</h2>
+            <small>Currently active</small>
           </div>
         </div>
-      )}
 
-      {/* Active Alerts */}
-      <div className="mb-6 rounded-xl bg-white p-5 shadow">
+        <div className="dashboard-stat-card">
+          <div className="dashboard-stat-icon">⚠️</div>
 
-        <h2 className="mb-4 text-xl font-bold">
-          Active Emergency Alerts
-        </h2>
+          <div>
+            <span>High Priority</span>
+            <h2>2</h2>
+            <small>Need attention</small>
+          </div>
+        </div>
 
-        {alerts.length === 0 ? (
-          <p className="text-green-600">
-            No active alerts.
-          </p>
-        ) : (
-          <div className="space-y-3">
+        <div className="dashboard-stat-card">
+          <div className="dashboard-stat-icon">🚑</div>
 
-            {alerts.map((alert) => (
-              <div
-                key={alert.id}
-                className="rounded-lg border border-red-200 bg-red-50 p-4"
-              >
-                <p className="font-bold text-red-700">
-                  {alert.disaster_type}
-                </p>
+          <div>
+            <span>Rescue Requests</span>
+            <h2>3</h2>
+            <small>Under processing</small>
+          </div>
+        </div>
 
-                <p>
-                  Risk: {alert.risk_score}%
-                </p>
+        <div className="dashboard-stat-card">
+          <div className="dashboard-stat-icon">📡</div>
 
-                <p>
-                  Level: {alert.risk_level}
-                </p>
+          <div>
+            <span>IoT Sensors</span>
+            <h2>12</h2>
+            <small>All connected</small>
+          </div>
+        </div>
 
-                <p className="mt-2">
-                  {alert.message}
-                </p>
+      </section>
+
+      {/* Main Dashboard Content */}
+      <section className="dashboard-content">
+
+        {/* Recent Alerts */}
+        <div className="dashboard-panel">
+
+          <div className="panel-header">
+            <div>
+              <p className="page-label">EMERGENCY CENTER</p>
+              <h2>Recent Alerts</h2>
+            </div>
+
+            <Link to="/alerts" className="panel-link">
+              View All
+            </Link>
+          </div>
+
+          <div className="recent-alerts">
+
+            {recentAlerts.map((alert, index) => (
+              <div className="recent-alert" key={index}>
+
+                <div className="recent-alert-icon">
+                  {alert.icon}
+                </div>
+
+                <div className="recent-alert-info">
+                  <h3>{alert.type}</h3>
+
+                  <p>
+                    📍 {alert.location}
+                  </p>
+
+                  <span>
+                    🕒 {alert.time}
+                  </span>
+                </div>
+
+                <span
+                  className={`dashboard-severity ${alert.severity.toLowerCase()}`}
+                >
+                  {alert.severity}
+                </span>
+
               </div>
             ))}
 
           </div>
-        )}
-      </div>
 
-      {/* Active Disasters */}
-      <div className="rounded-xl bg-white p-5 shadow">
+        </div>
 
-        <h2 className="mb-4 text-xl font-bold">
-          Active Disasters
-        </h2>
+        {/* Quick Actions */}
+        <div className="dashboard-panel">
 
-        {disasters.length === 0 ? (
-          <p className="text-green-600">
-            No active disasters.
-          </p>
-        ) : (
-          <div className="space-y-3">
+          <div className="panel-header">
+            <div>
+              <p className="page-label">EMERGENCY SERVICES</p>
+              <h2>Quick Actions</h2>
+            </div>
+          </div>
 
-            {disasters.map((disaster) => (
-              <div
-                key={disaster.id}
-                className="rounded-lg border p-4"
-              >
-                <p className="font-bold">
-                  {disaster.disaster_type}
-                </p>
+          <div className="quick-actions">
 
-                <p>
-                  Risk Score: {disaster.risk_score}
-                </p>
+            <Link to="/rescue" className="quick-action">
+              <span>🚑</span>
 
-                <p>
-                  Risk Level: {disaster.risk_level}
-                </p>
-
-                <p>
-                  Status: {disaster.status}
-                </p>
+              <div>
+                <h3>Request Rescue</h3>
+                <p>Send an emergency rescue request.</p>
               </div>
-            ))}
+            </Link>
+
+            <Link to="/alerts" className="quick-action">
+              <span>🚨</span>
+
+              <div>
+                <h3>View Alerts</h3>
+                <p>Check current disaster alerts.</p>
+              </div>
+            </Link>
+
+            <Link to="/monitoring" className="quick-action">
+              <span>📡</span>
+
+              <div>
+                <h3>Sensor Monitoring</h3>
+                <p>View live environmental sensors.</p>
+              </div>
+            </Link>
+
+            <Link to="/profile" className="quick-action">
+              <span>👤</span>
+
+              <div>
+                <h3>My Profile</h3>
+                <p>Manage your account information.</p>
+              </div>
+            </Link>
 
           </div>
-        )}
 
-      </div>
+        </div>
+
+      </section>
+
+      {/* Emergency Information */}
+      <section className="dashboard-info">
+
+        <div className="emergency-info-card">
+
+          <div className="emergency-info-icon">
+            🆘
+          </div>
+
+          <div>
+            <h2>Emergency Assistance</h2>
+
+            <p>
+              If you are currently in danger, use the rescue
+              request option to notify the emergency response team.
+            </p>
+          </div>
+
+          <Link to="/rescue" className="emergency-btn">
+            Request Help
+          </Link>
+
+        </div>
+
+      </section>
 
     </div>
   );
