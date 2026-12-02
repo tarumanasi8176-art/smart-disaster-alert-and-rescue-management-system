@@ -102,9 +102,9 @@ function AdminDashboard() {
               <h2>Recent Alerts</h2>
             </div>
 
-            <button className="admin-view-btn">
+            <Link to="/alerts" className="admin-view-btn">
               View All
-            </button>
+            </Link>
           </div>
 
           <div className="admin-alert-list">
@@ -241,17 +241,24 @@ function AdminDashboard() {
           <p>Assign and monitor rescue teams.</p>
         </Link>
 
-        <button className="admin-action-card">
+        <Link to="/admin/sensors" className="admin-action-card">
           <span>📡</span>
           <h3>Manage Sensors</h3>
           <p>Monitor connected IoT devices.</p>
-        </button>
+        </Link>
 
-        <button className="admin-action-card">
+        <Link to="/admin/notifications" className="admin-action-card">
           <span>🔔</span>
           <h3>Notifications</h3>
           <p>Manage emergency notifications.</p>
-        </button>
+        </Link>
+
+        <p className="demo-data-note">
+          Note: Dashboard statistics and system status are sample
+          frontend data. Live information will be available after
+          backend integration.
+        </p>
+
 
       </div>
 

@@ -1,4 +1,4 @@
-import { Routes, Route } from "react-router-dom";
+import { Routes, Route, Navigate } from "react-router-dom";
 
 import Home from "../pages/Home";
 import Login from "../pages/Login";
@@ -52,7 +52,15 @@ function AppRoutes() {
 
         <Route path="/monitoring" element={<Monitoring />} />
 
-        <Route path="/map" element={<EmergencyMap />} />
+        <Route
+           path="/admin/sensors"
+          element={<Navigate to="/monitoring" replace />}
+        />
+
+        <Route path="/emergency-map" element={<EmergencyMap />} />
+
+        {/* Redirect old map URL to the correct route */}
+        <Route path="/map" element={<Navigate to="/emergency-map" replace />} />
 
         <Route path="/notifications" element={<Notifications />} />
 

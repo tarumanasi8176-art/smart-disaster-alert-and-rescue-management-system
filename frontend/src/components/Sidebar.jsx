@@ -1,6 +1,7 @@
+
 import { NavLink } from "react-router-dom";
 
-function Sidebar() {
+function Sidebar({ isOpen, onClose }) {
   const menuItems = [
     {
       label: "Dashboard",
@@ -24,7 +25,7 @@ function Sidebar() {
     },
     {
       label: "Emergency Map",
-      path: "/map",
+      path: "/emergency-map",
       icon: "🗺️",
     },
     {
@@ -40,57 +41,81 @@ function Sidebar() {
   ];
 
   return (
-    <aside className="sidebar">
-      <div className="sidebar-brand">
-        <div className="sidebar-logo">🚨</div>
+    <>
+      {isOpen && (
+        <div
+          className="sidebar-overlay"
+          onClick={onClose}
+        ></div>
+      )}
 
-        <div>
-          <h2>SmartRescue</h2>
-          <span>Emergency Management</span>
-        </div>
-      </div>
-
-      <div className="sidebar-section">
-        <p className="sidebar-section-title">MAIN MENU</p>
-
-        <nav className="sidebar-nav">
-          {menuItems.map((item) => (
-            <NavLink
-              key={item.path}
-              to={item.path}
-              className={({ isActive }) =>
-                `sidebar-link ${isActive ? "active" : ""}`
-              }
-            >
-              <span className="sidebar-link-icon">
-                {item.icon}
-              </span>
-
-              <span>{item.label}</span>
-            </NavLink>
-          ))}
-        </nav>
-      </div>
-
-      <div className="sidebar-bottom">
-        <NavLink to="/help" className="sidebar-help">
-          <span>❓</span>
-          <div>
-            <strong>Need Help?</strong>
-            <small>Emergency assistance</small>
-          </div>
-        </NavLink>
-
-        <div className="sidebar-status">
-          <span className="sidebar-status-dot"></span>
+      <aside className={`sidebar ${isOpen ? "sidebar-open" : ""}`}>
+        <div className="sidebar-brand">
+          <div className="sidebar-logo">🚨</div>
 
           <div>
-            <strong>System Online</strong>
-            <small>All services operational</small>
+            <h2>SmartRescue</h2>
+            <span>Emergency Management</span>
+          </div>
+
+          <button
+            type="button"
+            className="sidebar-close-btn"
+            onClick={onClose}
+            aria-label="Close sidebar"
+          >
+            ✕
+          </button>
+        </div>
+
+        <div className="sidebar-section">
+          <p className="sidebar-section-title">MAIN MENU</p>
+
+          <nav className="sidebar-nav">
+            {menuItems.map((item) => (
+              <NavLink
+                key={item.path}
+                to={item.path}
+                onClick={onClose}
+                className={({ isActive }) =>
+                  `sidebar-link ${isActive ? "active" : ""}`
+                }
+              >
+                <span className="sidebar-link-icon">
+                  {item.icon}
+                </span>
+
+                <span>{item.label}</span>
+              </NavLink>
+            ))}
+          </nav>
+        </div>
+
+        <div className="sidebar-bottom">
+          <NavLink
+            to="/help"
+            className="sidebar-help"
+            onClick={onClose}
+          >
+            <span>❓</span>
+
+            <div>
+              <strong>Need Help?</strong>
+              <small>Emergency assistance</small>
+            </div>
+          </NavLink>
+
+          <div className="sidebar-status">
+            <span className="sidebar-status-dot"></span>
+
+            <div>
+              <strong>System Online</strong>
+              <small>All services operational</small>
+            </div>
           </div>
         </div>
-      </div>
-    </aside>
+      </aside>
+    </>
   );
 }
 

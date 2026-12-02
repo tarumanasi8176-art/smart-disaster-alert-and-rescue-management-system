@@ -60,7 +60,7 @@ activeFilter === "All"
 
 return ( <div className="alerts-page"> <section className="alerts-header"> <div> <p className="page-label">EMERGENCY CENTER</p>
 
-```
+
       <h1>Disaster Alerts</h1>
 
       <p>
@@ -126,6 +126,10 @@ return ( <div className="alerts-page"> <section className="alerts-header"> <div>
       </div>
     )}
   </section>
+   
+   <p className="alerts-demo-note">
+      Note: These are sample alerts for frontend demonstration.
+    </p>
 </div>
 
 

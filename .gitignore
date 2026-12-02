@@ -216,3 +216,31 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Project-specific exclusions
+node_modules/
+AI_Model/dataset/raw/
+AI_Model/dataset/processed/
+AI_Model/saved_models/
+AI_Model/saved models/
+
+# Frontend dependencies and build output
+frontend/node_modules/
+frontend/dist/
+
+# AI datasets (large raw and processed files)
+AI_Model/dataset/raw/
+AI_Model/dataset/processed/
+
+# Oversized experimental model files
+AI_Model/saved_models/fire_model_2024_2025_test_2026.pkl
+AI_Model/saved_models/fire_model_log.pkl
+
+# Empty/unused model folder
+AI_Model/saved models/
+
+# Include the models required by Drought and Earthquake APIs
+!AI_Model/saved_models/
+AI_Model/saved_models/*
+!AI_Model/saved_models/drought_model.pkl
+!AI_Model/saved_models/earthquake_grid_model.pkl
